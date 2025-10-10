@@ -1,3 +1,4 @@
+\UseRawInputEncoding
 \documentclass[a4paper,12pt]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[spanish]{babel}
@@ -94,5 +95,119 @@ Por ejemplo, una lista de objetos \texttt{Animal} puede contener tanto \texttt{P
 La herencia es esencial para diseñar sistemas escalables y mantenibles.  
 Permite modelar relaciones del mundo real y extender el comportamiento de las clases sin duplicar código.  
 Combinada con la abstracción y el polimorfismo, constituye una de las herramientas más poderosas de la Programación Orientada a Objetos.
+
+\section{Clases Abstractas}
+
+Una \textbf{clase abstracta} es una plantilla que define una estructura común para un conjunto de clases relacionadas, pero que no puede ser instanciada directamente.  
+Su propósito es servir como base para otras clases que implementan su comportamiento de manera concreta.
+
+\subsection{Características principales}
+\begin{itemize}
+    \item No pueden ser instanciadas directamente.
+    \item Pueden incluir métodos implementados y métodos abstractos (sin implementación).
+    \item Obligan a las subclases a definir los métodos abstractos que declaran.
+\end{itemize}
+
+\subsection{Ejemplo en Python}
+
+Python implementa clases abstractas mediante el módulo \texttt{abc} (\textit{Abstract Base Classes}).
+
+\begin{lstlisting}[language=Python, caption={Ejemplo de clase abstracta en Python}]
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimetro(self):
+        pass
+
+class Circulo(Figura):
+    def __init__(self, radio):
+        self.radio = radio
+
+    def area(self):
+        return 3.14 * self.radio ** 2
+
+    def perimetro(self):
+        return 2 * 3.14 * self.radio
+
+# Uso
+circulo = Circulo(5)
+print("Area:", circulo.area())
+print("Perimetro:", circulo.perimetro())
+\end{lstlisting}
+
+En este ejemplo, la clase \texttt{Figura} actúa como base abstracta y no puede ser instanciada.  
+Las clases derivadas, como \texttt{Circulo}, deben implementar los métodos \texttt{area()} y \texttt{perimetro()}.
+
+\section{Ventajas del uso de Clases Abstractas}
+
+\begin{itemize}
+    \item Definen contratos de implementación claros para las subclases.
+    \item Fomentan la reutilización del código base.
+    \item Facilitan la ampliación del sistema sin alterar las clases existentes.
+\end{itemize}
+
+\section{Polimorfismo}
+
+El \textbf{polimorfismo} significa “muchas formas”.  
+En POO, se refiere a la capacidad de diferentes clases de responder de manera distinta a un mismo mensaje o método.  
+Esto permite usar una misma interfaz para objetos de distintos tipos.
+
+\subsection{Tipos de Polimorfismo}
+
+\begin{itemize}
+    \item \textbf{Polimorfismo de herencia:} las subclases redefinen métodos de la clase base.
+    \item \textbf{Polimorfismo por sobrecarga:} múltiples métodos con el mismo nombre, pero distintos parámetros (común en lenguajes como Java o C++).
+    \item \textbf{Polimorfismo paramétrico:} uso de tipos genéricos.
+\end{itemize}
+
+\subsection{Ejemplo de Polimorfismo con Herencia}
+
+\begin{lstlisting}[language=Python, caption={Ejemplo de polimorfismo en Python}]
+class Figura:
+    def area(self):
+        pass
+
+class Cuadrado(Figura):
+    def __init__(self, lado):
+        self.lado = lado
+
+    def area(self):
+        return self.lado ** 2
+
+class Triangulo(Figura):
+    def __init__(self, base, altura):
+        self.base = base
+        self.altura = altura
+
+    def area(self):
+        return (self.base * self.altura) / 2
+
+# Uso polimorfico
+figuras = [Cuadrado(4), Triangulo(3, 6)]
+
+for f in figuras:
+    print("Area:", f.area())
+\end{lstlisting}
+
+En este caso, aunque ambos objetos son instancias de clases diferentes, pueden ser tratados uniformemente como objetos de tipo \texttt{Figura}, demostrando así el comportamiento polimórfico.
+
+\section{Beneficios del Polimorfismo}
+
+\begin{itemize}
+    \item Aumenta la flexibilidad del código.
+    \item Facilita la extensibilidad del sistema.
+    \item Reduce la dependencia entre módulos y clases concretas.
+\end{itemize}
+
+\section{Conclusión}
+
+Las clases abstractas y el polimorfismo son dos conceptos interrelacionados que fortalecen el diseño orientado a objetos.  
+Las clases abstractas definen las bases y contratos de comportamiento, mientras que el polimorfismo permite que las clases hijas personalicen ese comportamiento sin perder la coherencia del sistema.  
+Su uso conjunto promueve la escalabilidad, mantenibilidad y claridad en el desarrollo de software moderno.
 
 \end{document}
