@@ -14,6 +14,17 @@
 \author{Benjamin Sebastián Soto Pardo}
 \date{\today}
 
+\lstset{
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\footnotesize,
+    frame=single,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{orange},
+    showstringspaces=false
+}
+
 \begin{document}
 
 \maketitle
@@ -24,7 +35,7 @@ La \textbf{herencia} es uno de los pilares fundamentales de la Programación Ori
 Permite crear nuevas clases a partir de otras existentes, favoreciendo la reutilización de código y la extensión de funcionalidades. 
 Mediante la herencia, una clase puede adoptar los atributos y métodos de otra, estableciendo una relación jerárquica entre ellas.
 
-\section{Concepto de Herencia}
+\subsection{Concepto de Herencia}
 
 En términos generales, la herencia permite que una \textbf{clase hija} o \textbf{subclase} derive de una \textbf{clase padre} o \textbf{superclase}.  
 Esto implica que la subclase hereda las propiedades y comportamientos de la clase base, pudiendo además redefinir o ampliar sus métodos.
@@ -34,7 +45,7 @@ Esto implica que la subclase hereda las propiedades y comportamientos de la clas
     \item \textbf{Subclase:} Clase derivada que extiende o especializa el comportamiento de la superclase.
 \end{itemize}
 
-\section{Tipos de Herencia}
+\subsection{Tipos de Herencia}
 
 Existen varios tipos de herencia según la cantidad de clases involucradas:
 
@@ -45,7 +56,7 @@ Existen varios tipos de herencia según la cantidad de clases involucradas:
     \item \textbf{Herencia multinivel:} Una clase hereda de otra que a su vez hereda de una tercera.
 \end{itemize}
 
-\section{Ejemplo en Python}
+\subsection{Ejemplo en Python}
 
 A continuación se muestra un ejemplo práctico que demuestra la herencia en Python:
 
@@ -76,7 +87,7 @@ print(gato.nombre, ":", gato.hablar())
 Este código demuestra cómo las clases \texttt{Perro} y \texttt{Gato} heredan el atributo \texttt{nombre} de la clase \texttt{Animal}, 
 pero redefinen el método \texttt{hablar()}, implementando un comportamiento distinto.
 
-\section{Ventajas de la Herencia}
+\subsection{Ventajas de la Herencia}
 
 \begin{itemize}
     \item Fomenta la \textbf{reutilización de código}.
@@ -85,16 +96,10 @@ pero redefinen el método \texttt{hablar()}, implementando un comportamiento dis
     \item Mejora la organización y el mantenimiento del software mediante jerarquías lógicas.
 \end{itemize}
 
-\section{Herencia y Polimorfismo}
+\subsection{Herencia y Polimorfismo}
 
 La herencia habilita el \textbf{polimorfismo}, que permite tratar objetos de distintas subclases como si fueran instancias de su superclase.  
 Por ejemplo, una lista de objetos \texttt{Animal} puede contener tanto \texttt{Perros} como \texttt{Gatos}, y cada uno responderá de manera diferente al método \texttt{hablar()}.
-
-\section{Conclusión}
-
-La herencia es esencial para diseñar sistemas escalables y mantenibles.  
-Permite modelar relaciones del mundo real y extender el comportamiento de las clases sin duplicar código.  
-Combinada con la abstracción y el polimorfismo, constituye una de las herramientas más poderosas de la Programación Orientada a Objetos.
 
 \section{Clases Abstractas}
 
@@ -143,7 +148,7 @@ print("Perimetro:", circulo.perimetro())
 En este ejemplo, la clase \texttt{Figura} actúa como base abstracta y no puede ser instanciada.  
 Las clases derivadas, como \texttt{Circulo}, deben implementar los métodos \texttt{area()} y \texttt{perimetro()}.
 
-\section{Ventajas del uso de Clases Abstractas}
+\subsection{Ventajas del uso de Clases Abstractas}
 
 \begin{itemize}
     \item Definen contratos de implementación claros para las subclases.
@@ -196,7 +201,7 @@ for f in figuras:
 
 En este caso, aunque ambos objetos son instancias de clases diferentes, pueden ser tratados uniformemente como objetos de tipo \texttt{Figura}, demostrando así el comportamiento polimórfico.
 
-\section{Beneficios del Polimorfismo}
+\subsection{Beneficios del Polimorfismo}
 
 \begin{itemize}
     \item Aumenta la flexibilidad del código.
@@ -204,10 +209,94 @@ En este caso, aunque ambos objetos son instancias de clases diferentes, pueden s
     \item Reduce la dependencia entre módulos y clases concretas.
 \end{itemize}
 
-\section{Conclusión}
+\section{Interfaces}
 
-Las clases abstractas y el polimorfismo son dos conceptos interrelacionados que fortalecen el diseño orientado a objetos.  
-Las clases abstractas definen las bases y contratos de comportamiento, mientras que el polimorfismo permite que las clases hijas personalicen ese comportamiento sin perder la coherencia del sistema.  
-Su uso conjunto promueve la escalabilidad, mantenibilidad y claridad en el desarrollo de software moderno.
+En Programación Orientada a Objetos, una \textbf{interfaz} define un conjunto de métodos que una clase debe implementar, 
+sin especificar cómo deben hacerlo.  
+Las interfaces permiten establecer contratos claros entre las clases, garantizando que distintos objetos puedan ser utilizados de forma uniforme si implementan la misma interfaz.
+
+A diferencia de las \textbf{clases abstractas}, las interfaces no contienen implementación alguna: sólo definen la \textit{firma} de los métodos, dejando completamente a las clases derivadas su comportamiento concreto.
+
+\subsection{Importancia de las Interfaces}
+
+Las interfaces son especialmente útiles cuando se desea:
+\begin{itemize}
+    \item Garantizar que diferentes clases compartan ciertos métodos o comportamientos.
+    \item Promover la \textbf{independencia} entre los módulos de un sistema.
+    \item Facilitar la \textbf{interoperabilidad} y el \textbf{polimorfismo} entre clases no relacionadas jerárquicamente.
+\end{itemize}
+
+\subsection{Interfaces en Python}
+
+Aunque Python no tiene una palabra reservada para definir interfaces (como \texttt{interface} en Java o C\#), se pueden implementar utilizando clases abstractas del módulo \texttt{abc}.
+
+\begin{lstlisting}[language=Python, caption={Ejemplo de implementación de interfaces en Python}]
+from abc import ABC, abstractmethod
+
+class Reproductor(ABC):
+    @abstractmethod
+    def reproducir(self, archivo):
+        pass
+
+    @abstractmethod
+    def pausar(self):
+        pass
+
+    @abstractmethod
+    def detener(self):
+        pass
+
+class ReproductorMP3(Reproductor):
+    def reproducir(self, archivo):
+        print(f"Reproduciendo archivo MP3: {archivo}")
+
+    def pausar(self):
+        print("Pausando reproduccion MP3")
+
+    def detener(self):
+        print("Reproduccion MP3 detenida")
+
+class ReproductorVideo(Reproductor):
+    def reproducir(self, archivo):
+        print(f"Reproduciendo video: {archivo}")
+
+    def pausar(self):
+        print("Pausando video")
+
+    def detener(self):
+        print("Reproduccion de video detenida")
+
+# Uso polimorfico
+def ejecutar_reproduccion(r: Reproductor, archivo):
+    r.reproducir(archivo)
+    r.pausar()
+    r.detener()
+
+mp3 = ReproductorMP3()
+video = ReproductorVideo()
+
+ejecutar_reproduccion(mp3, "cancion.mp3")
+ejecutar_reproduccion(video, "pelicula.mp4")
+\end{lstlisting}
+
+En este ejemplo, ambas clases (\texttt{ReproductorMP3} y \texttt{ReproductorVideo}) implementan los métodos definidos en la interfaz \texttt{Reproductor}.  
+Gracias a ello, pueden ser utilizadas indistintamente dentro de la función \texttt{ejecutar\_reproduccion()}, demostrando un uso práctico del polimorfismo basado en interfaces.
+
+\subsection{Ventajas del uso de Interfaces}
+
+\begin{itemize}
+    \item Favorecen la \textbf{modularidad} y la independencia entre componentes del sistema.
+    \item Permiten definir \textbf{contratos de comportamiento} comunes sin compartir implementación.
+    \item Facilitan la \textbf{integración y extensibilidad} del software.
+    \item Mejoran la mantenibilidad y legibilidad del código.
+\end{itemize}
+
+\subsection{Comparación con Clases Abstractas}
+
+\begin{itemize}
+    \item Una clase abstracta puede contener métodos con implementación; una interfaz no.
+    \item Una clase puede implementar múltiples interfaces, pero solo heredar de una clase abstracta (en la mayoría de los lenguajes).
+    \item Las interfaces definen el \textit{qué} debe hacerse, mientras que las clases abstractas pueden incluir también el \textit{cómo}.
+\end{itemize}
 
 \end{document}
