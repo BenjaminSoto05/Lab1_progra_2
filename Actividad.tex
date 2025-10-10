@@ -1,0 +1,98 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{\textbf{Informe: Herencia en Programación Orientada a Objetos}}
+\author{Benjamin Sebastián Soto Pardo}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introducción}
+
+La \textbf{herencia} es uno de los pilares fundamentales de la Programación Orientada a Objetos (POO). 
+Permite crear nuevas clases a partir de otras existentes, favoreciendo la reutilización de código y la extensión de funcionalidades. 
+Mediante la herencia, una clase puede adoptar los atributos y métodos de otra, estableciendo una relación jerárquica entre ellas.
+
+\section{Concepto de Herencia}
+
+En términos generales, la herencia permite que una \textbf{clase hija} o \textbf{subclase} derive de una \textbf{clase padre} o \textbf{superclase}.  
+Esto implica que la subclase hereda las propiedades y comportamientos de la clase base, pudiendo además redefinir o ampliar sus métodos.
+
+\begin{itemize}
+    \item \textbf{Superclase:} Clase original de la que se heredan atributos y métodos.
+    \item \textbf{Subclase:} Clase derivada que extiende o especializa el comportamiento de la superclase.
+\end{itemize}
+
+\section{Tipos de Herencia}
+
+Existen varios tipos de herencia según la cantidad de clases involucradas:
+
+\begin{itemize}
+    \item \textbf{Herencia simple:} Una subclase hereda de una única superclase.
+    \item \textbf{Herencia múltiple:} Una subclase hereda de varias superclases (soportada en lenguajes como C++ o Python).
+    \item \textbf{Herencia jerárquica:} Varias subclases derivan de una misma superclase.
+    \item \textbf{Herencia multinivel:} Una clase hereda de otra que a su vez hereda de una tercera.
+\end{itemize}
+
+\section{Ejemplo en Python}
+
+A continuación se muestra un ejemplo práctico que demuestra la herencia en Python:
+
+\begin{lstlisting}[language=Python, caption={Ejemplo básico de herencia en Python}, frame=single]
+class Animal:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def hablar(self):
+        return "Hace un sonido"
+
+class Perro(Animal):
+    def hablar(self):
+        return "Guau!"
+
+class Gato(Animal):
+    def hablar(self):
+        return "Miau!"
+
+# Uso
+perro = Perro("Rex")
+gato = Gato("Michi")
+
+print(perro.nombre, ":", perro.hablar())
+print(gato.nombre, ":", gato.hablar())
+\end{lstlisting}
+
+Este código demuestra cómo las clases \texttt{Perro} y \texttt{Gato} heredan el atributo \texttt{nombre} de la clase \texttt{Animal}, 
+pero redefinen el método \texttt{hablar()}, implementando un comportamiento distinto.
+
+\section{Ventajas de la Herencia}
+
+\begin{itemize}
+    \item Fomenta la \textbf{reutilización de código}.
+    \item Permite la \textbf{extensión de funcionalidades} sin modificar el código original.
+    \item Facilita el uso de \textbf{polimorfismo}, al permitir que distintas clases compartan una interfaz común.
+    \item Mejora la organización y el mantenimiento del software mediante jerarquías lógicas.
+\end{itemize}
+
+\section{Herencia y Polimorfismo}
+
+La herencia habilita el \textbf{polimorfismo}, que permite tratar objetos de distintas subclases como si fueran instancias de su superclase.  
+Por ejemplo, una lista de objetos \texttt{Animal} puede contener tanto \texttt{Perros} como \texttt{Gatos}, y cada uno responderá de manera diferente al método \texttt{hablar()}.
+
+\section{Conclusión}
+
+La herencia es esencial para diseñar sistemas escalables y mantenibles.  
+Permite modelar relaciones del mundo real y extender el comportamiento de las clases sin duplicar código.  
+Combinada con la abstracción y el polimorfismo, constituye una de las herramientas más poderosas de la Programación Orientada a Objetos.
+
+\end{document}
