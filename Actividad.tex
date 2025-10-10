@@ -299,4 +299,76 @@ Gracias a ello, pueden ser utilizadas indistintamente dentro de la función \tex
     \item Las interfaces definen el \textit{qué} debe hacerse, mientras que las clases abstractas pueden incluir también el \textit{cómo}.
 \end{itemize}
 
+\section{Method Resolution Order (MRO)}
+
+El \textbf{Orden de Resolución de Métodos (MRO, por sus siglas en inglés)} define la secuencia en que el intérprete de un lenguaje orientado a objetos, como Python, busca los métodos y atributos dentro de una jerarquía de herencia múltiple.  
+Este mecanismo es fundamental para garantizar un comportamiento predecible y evitar ambigüedades cuando una clase hereda de múltiples padres.
+
+\subsection{Concepto General}
+
+Cuando un objeto ejecuta un método o accede a un atributo, el lenguaje necesita determinar \textit{dónde} buscar esa definición.  
+El MRO define el orden exacto en el cual se recorrerán las clases base hasta encontrar el primer método coincidente.
+
+En Python, el MRO sigue el algoritmo \textbf{C3 linearization}, el cual respeta tres reglas esenciales:
+\begin{itemize}
+    \item Mantiene el orden local de herencia declarado en cada clase.
+    \item Garantiza que las clases hijas se prioricen sobre sus padres.
+    \item Evita repeticiones innecesarias en la búsqueda de métodos.
+\end{itemize}
+
+\subsection{Ejemplo de MRO en Herencia Múltiple}
+
+\begin{lstlisting}[language=Python, caption={Ejemplo del orden de resolución de métodos (MRO) en Python}]
+class A:
+    def saludar(self):
+        print("Hola desde A")
+
+class B(A):
+    def saludar(self):
+        print("Hola desde B")
+
+class C(A):
+    def saludar(self):
+        print("Hola desde C")
+
+class D(B, C):
+    pass
+
+obj = D()
+obj.saludar()
+print(D.mro())
+\end{lstlisting}
+
+\noindent
+\textbf{Salida esperada:}
+\begin{verbatim}
+Hola desde B
+[<class '__main__.D'>, <class '__main__.B'>,
+ <class '__main__.C'>, <class '__main__.A'>, <class 'object'>]
+\end{verbatim}
+
+\subsection{Análisis del Ejemplo}
+
+En este caso, la clase \texttt{D} hereda de \texttt{B} y \texttt{C}, que a su vez heredan de \texttt{A}.  
+Cuando se invoca el método \texttt{saludar()}, Python recorre las clases en el orden determinado por el MRO:
+\[
+D \rightarrow B \rightarrow C \rightarrow A \rightarrow object
+\]
+El primer método encontrado es el de la clase \texttt{B}, por lo tanto, se ejecuta ese y se detiene la búsqueda.
+
+\subsection{Importancia del MRO}
+
+\begin{itemize}
+    \item Evita ambigüedades en sistemas con herencia múltiple.
+    \item Permite un control predecible sobre la prioridad de los métodos.
+    \item Facilita el mantenimiento del código, ya que el orden de búsqueda puede consultarse mediante el método \texttt{.mro()} o la función \texttt{help()} en Python.
+\end{itemize}
+
+\subsection{Visualización del Orden de Búsqueda}
+
+En un esquema jerárquico, el MRO del ejemplo anterior se puede representar como:
+\[
+\texttt{D} \rightarrow \texttt{B} \rightarrow \texttt{C} \rightarrow \texttt{A} \rightarrow \texttt{object}
+\]
+
 \end{document}
